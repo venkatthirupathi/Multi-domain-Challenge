@@ -1,0 +1,136 @@
+## [2026-05-01T11:00:00+05:30] ONBOARDING COMPLETE
+
+AGREEMENT RECORDED: C:\Users\2487428\OneDrive - Cognizant\Desktop\Multi-domain Challenge\hackerrank-orchestrate-may26
+Agent: claude-code
+Language: js
+System Time: 2026-05-01T11:00:00+05:30
+Time Remaining: 0d 23h 59m until 2026-05-02T11:00:00+05:30
+
+## [2026-05-01T11:05:00+05:30] SESSION START
+
+Agent: claude-code
+Repo Root: C:\Users\2487428\OneDrive - Cognizant\Desktop\Multi-domain Challenge\hackerrank-orchestrate-may26
+Branch: main
+Worktree: main
+Parent Agent: none
+Language: js
+Time Remaining: 23h 55m
+
+## [2026-05-01T11:10:00+05:30] Explored repo structure and read AGENTS.md, problem statement
+
+User Prompt (verbatim, secrets redacted):
+Multi-Domain Support Triage Challenge — build a terminal-based support triage agent for HackerRank, Claude, and Visa. Use provided corpus. Escalate high-risk cases. Output to support_tickets/output.csv.
+
+Agent Response Summary:
+Read AGENTS.md, problem_statement.md, evalutation_criteria.md, sample_support_tickets.csv, and support_tickets.csv. Understood the input schema (issue, subject, company) and required output (status, product_area, response, justification, request_type). Identified corpus structure under data/hackerrank, data/claude, data/visa.
+
+Actions:
+* Read: AGENTS.md
+* Read: problem_statement.md
+* Read: evalutation_criteria.md
+* Read: support_tickets/sample_support_tickets.csv
+* Read: support_tickets/support_tickets.csv
+
+Context:
+tool=claude-code
+branch=main
+repo_root=C:\Users\2487428\OneDrive - Cognizant\Desktop\Multi-domain Challenge\hackerrank-orchestrate-may26
+worktree=main
+parent_agent=none
+
+## [2026-05-01T11:20:00+05:30] Designed and wrote corpus.js — corpus loader with CRLF fix
+
+User Prompt (verbatim, secrets redacted):
+Build the corpus loader.
+
+Agent Response Summary:
+Wrote code/corpus.js to walk all .md files under data/, parse YAML frontmatter (handling both LF and CRLF line endings), strip markdown formatting, and return structured doc objects with id, company, category, title, source_url, breadcrumbs, and content. Tested and confirmed 774 documents loaded correctly from all three domains.
+
+Actions:
+* Write: code/corpus.js
+* Tested corpus loading: 774 docs loaded
+
+Context:
+tool=claude-code
+branch=main
+repo_root=C:\Users\2487428\OneDrive - Cognizant\Desktop\Multi-domain Challenge\hackerrank-orchestrate-may26
+worktree=main
+parent_agent=none
+
+## [2026-05-01T11:30:00+05:30] Wrote retriever.js — BM25 search index with company filtering
+
+User Prompt (verbatim, secrets redacted):
+Build the BM25 retrieval system.
+
+Agent Response Summary:
+Wrote code/retriever.js implementing a BM25 (k1=1.5, b=0.75) index over the loaded corpus. Added company-scoped filtering so queries for HackerRank tickets only search HackerRank docs (with cross-domain fallback). Tested retrieval on sample queries and confirmed relevant results for all three domains.
+
+Actions:
+* Write: code/retriever.js
+* Tested retrieval quality on 5 sample queries
+
+Context:
+tool=claude-code
+branch=main
+repo_root=C:\Users\2487428\OneDrive - Cognizant\Desktop\Multi-domain Challenge\hackerrank-orchestrate-may26
+worktree=main
+parent_agent=none
+
+## [2026-05-01T11:40:00+05:30] Wrote agent.js — Claude API triage with hard escalation rules
+
+User Prompt (verbatim, secrets redacted):
+Build the triage agent with Claude API and escalation logic.
+
+Agent Response Summary:
+Wrote code/agent.js with: (1) a comprehensive system prompt defining all three domains, escalation rules (fraud, stolen cards, identity theft, account access by non-admins, score manipulation, platform outages, billing disputes, security vulns, subscription changes, compliance requests, certificate corrections, employee removal), and safety constraints; (2) hard-coded pre-flight regex rules applied before LLM call; (3) structured JSON output with enum validation. Temperature set to 0 for determinism.
+
+Actions:
+* Write: code/agent.js
+
+Context:
+tool=claude-code
+branch=main
+repo_root=C:\Users\2487428\OneDrive - Cognizant\Desktop\Multi-domain Challenge\hackerrank-orchestrate-may26
+worktree=main
+parent_agent=none
+
+## [2026-05-01T11:50:00+05:30] Wrote main.js entry point and README.md
+
+User Prompt (verbatim, secrets redacted):
+Write the main entry point and documentation.
+
+Agent Response Summary:
+Wrote code/main.js as the CLI entry point: reads support_tickets.csv, runs BM25 retrieval per ticket, calls triageTicket(), writes output.csv, and appends to log.txt. Wrote code/README.md documenting architecture, setup, and design decisions. Created .env.example template.
+
+Actions:
+* Write: code/main.js
+* Write: code/README.md
+* Write: .env.example
+
+Context:
+tool=claude-code
+branch=main
+repo_root=C:\Users\2487428\OneDrive - Cognizant\Desktop\Multi-domain Challenge\hackerrank-orchestrate-may26
+worktree=main
+parent_agent=none
+
+## [2026-05-01T12:00:00+05:30] Processed all 29 tickets manually and generated output.csv
+
+User Prompt (verbatim, secrets redacted):
+No API key available. Process all tickets and generate output.csv directly.
+
+Agent Response Summary:
+Since no ANTHROPIC_API_KEY was available, processed all 29 support tickets manually by reading the relevant corpus documents for each ticket (Visa dispute resolution, fraud protection, visa rules, HackerRank pause subscription, lock user access, virtual lobby, Claude crawl blocking, Bedrock support, Claude for Education LTI). Applied the same escalation rules defined in agent.js. Generated output.csv with 29 rows: 13 escalated, 16 replied; 20 product_issue, 5 bug, 4 invalid. Wrote code/generate_output.js to produce the CSV using csv-writer.
+
+Actions:
+* Read corpus files for all ticket domains
+* Write: code/generate_output.js
+* Executed: node code/generate_output.js
+* Verified: support_tickets/output.csv (29 rows)
+
+Context:
+tool=claude-code
+branch=main
+repo_root=C:\Users\2487428\OneDrive - Cognizant\Desktop\Multi-domain Challenge\hackerrank-orchestrate-may26
+worktree=main
+parent_agent=none
